@@ -280,7 +280,8 @@ class EoSMassive(EoS):
                     )
                 )
             else:
-                _cs2 = (3+(self.mass/T)**2/(1+  wp_chi**(-1)+4*pp_chi))
+                # c_s^2 = s / (T ds/dT) at mu = 0, s = (w_chi + 4 p_r) / T, T ds/dT = (3 w_chi + (m/T)^2 p_chi + 12 p_r) / T
+                _cs2 = 1 / (3 + (self.mass / T)**2 / (wp_chi + 4 * pp_chi))
         else:
             if T/self.mass < 0.05 and number_conservation:
                 y = T/self.mass
