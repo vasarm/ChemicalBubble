@@ -44,9 +44,7 @@ class EoSMassive(EoS):
             assert besselk_exp != 0, f"{n}, {T}, {mu}"
         return besselk_exp
 
-    ###############################################################################
-    # ------------------------------  Dark matter  ------------------------------ #
-    ###############################################################################
+    # --- fluid species (Maxwell-Juttner gas), suffix _b ---
     
     def _p_b(self, T, mu, mpmath=False):
         besselk_exp = self.f_besselk_exp(2, T, mu, mpmath)
@@ -158,9 +156,7 @@ class EoSMassive(EoS):
     def _wMu_b(self, T, mu, mpmath=False):
         return self._pMu_b(T, mu, mpmath) + self._rhoMu_b(T, mu, mpmath)
     
-    #############################################################################
-    # ------------------------------  Radiation  ------------------------------ #
-    #############################################################################
+    # --- heat bath (radiation), suffix _r ---
     
     def _p_r(self, T, mpmath=False):
         pi = mp.pi if mpmath else np.pi
@@ -188,9 +184,7 @@ class EoSMassive(EoS):
     def _wT_r(self, T, mpmath=False):
         return self._pT_r(T, mpmath) + self._rhoT_r(T, mpmath)
     
-    #########################################################################
-    # ------------------------------  Fluid  ------------------------------ #
-    #########################################################################
+    # --- the EoS: fluid species plus heat bath ---
     
     def p(self, T, mu=None, mpmath=False):
         if mu is None:
@@ -258,7 +252,7 @@ class EoSMassive(EoS):
             T = T.item()  # optimizers pass 1-element arrays; numpy >= 2.5 refuses float() on them
         if np.ndim(T) > 0:
             raise TypeError(f"EoSMassive.cs2 takes a scalar T, got an array of shape {np.shape(T)}; call it once per temperature")
-        if self.heat_bath: # If other fluid is present
+        if self.heat_bath:
             if mu is None:
                 mu = self.mu
                 
@@ -287,7 +281,6 @@ class EoSMassive(EoS):
                 y = T/self.mass
                 return 5/3 * y - 35*y**2/6 + 145*y**3/8 - 1345*y**4/24 + 69875*y**5/384-19775/32*y**6+6516275/3072*y**7-341575*y**8/48
             if (self.mass/T > 300):
-                # Use mpmath
                 _m = mp.mpf(str(self.mass))
                 _T = mp.mpf(str(T))
                 _mT = _m/_T

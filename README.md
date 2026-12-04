@@ -52,6 +52,7 @@ xi, v, T, mu = solver.profile(s)              # the profile through the whole bu
 | [`examples/plot_profile.py`](examples/plot_profile.py) | plot `v`, `T`, `mu` against `xi` for a hybrid |
 | [`examples/scan_wall_velocity.py`](examples/scan_wall_velocity.py) | a scan in `v_w`, choosing the profile type from the borders `cs_m` and `v_J` |
 | [`examples/custom_eos.py`](examples/custom_eos.py) | the constant-sound-speed template EoS, Bose-Einstein and Fermi-Dirac gases, and how to write your own EoS |
+| [`notebooks/tutorial.ipynb`](notebooks/tutorial.ipynb) | all of the above in one notebook, with the outputs and plots saved (GitHub shows them) |
 
 ## Terms
 
@@ -74,7 +75,8 @@ returns a `Solution`:
 2. With `refine_root`, the result is refined to an exact root of the matching equations next to it (`method = "refine"`).
 3. With `find_root`, and only if the error is still large, a winding-number search looks for an exact root
    (`method = "root search"`). This costs seconds per point.
-4. `physical_validity` checks the result against the wall-velocity range of its kind.
+4. `physical_validity` checks the state of the result against `cs_m`: deflagration `v_w < cs_m`, hybrid `v_w > cs_m`,
+   detonation `cs_m < v_m <= v_w`. The Jouguet velocity is not compared (see below).
 
 The solution is returned whatever the outcome; check `error` and the status fields:
 
@@ -83,11 +85,12 @@ The solution is returned whatever the outcome; check `error` and the status fiel
 | `method` | which stage produced the numbers | `minimiser`, `refine`, `root search` |
 | `refine_status` | whether the refinement worked; `None` if it did not run | `refined`, `refined_far_from_start` (root far from the minimiser's point: check these), `not_available` (heat bath with number conservation), `not_converged`, `unphysical`, `no_improvement`, `failed` |
 | `winding_status` | outcome of the root search; `None` if it did not run | `root_found`, `root_not_converged`, `undecided_not_converged`, `no_root`, `not_available` |
-| `physical_validity` | whether `v_w` is in the range of the kind | `physical`, `deflagration_above_cs`, `hybrid_below_cs`, `detonation_below_cs`, `not_available` |
+| `physical_validity` | whether the state is in the range of the kind | `physical`, `deflagration_above_cs`, `hybrid_below_cs`, `detonation_below_cs` (a strong detonation, `v_m < cs_m`), `detonation_inward` (`v_m > v_w`: the fluid behind the wall moves towards the bubble centre), `not_available` |
 
 The Jouguet velocity is not compared by default (one `jouguet_velocity` call takes 0.02 to 0.3 s);
 `chemicalbubble.solvers.physical_validity.physical_validity(system, solution, jouguet=True)` adds the comparison
-(`hybrid_above_jouguet`, `detonation_below_jouguet`).
+(hybrid `v_w < v_J`, detonation `v_w > v_J`; values `hybrid_above_jouguet`, `detonation_below_jouguet`, `jouguet_not_available`).
+The solver does not reject solutions outside the range: they are solutions of the matching equations, so check this field.
 
 `Solution.to_dict()` and `Solution.from_dict()` convert to and from a flat dictionary, one row of a table of solutions.
 

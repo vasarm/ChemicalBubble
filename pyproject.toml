@@ -20,7 +20,7 @@ classifiers = [
 ]
 
 [project.urls]
-Repository = "https://github.com/OWNER/ChemicalBubble"
+Repository = "https://github.com/vasarm/ChemicalBubble"
 
 [dependency-groups]
 dev = ["pytest"]
