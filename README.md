@@ -1,6 +1,6 @@
 # ChemicalBubble
 
-[![tests](https://github.com/OWNER/ChemicalBubble/actions/workflows/tests.yml/badge.svg)](https://github.com/OWNER/ChemicalBubble/actions/workflows/tests.yml)
+[![tests](https://github.com/vasarm/ChemicalBubble/actions/workflows/tests.yml/badge.svg)](https://github.com/vasarm/ChemicalBubble/actions/workflows/tests.yml)
 
 Stationary hydrodynamics of a first-order phase-transition bubble wall in a fluid with a **chemical potential**.
 `chemicalbubble` solves the self-similar fluid profiles (deflagrations, hybrids and detonations) around a wall moving at
@@ -13,13 +13,13 @@ The code accompanies a paper; the reference will be added here once it is on arX
 Python 3.12 or newer.
 
 ```sh
-pip install git+https://github.com/OWNER/ChemicalBubble.git
+pip install git+https://github.com/vasarm/ChemicalBubble.git
 ```
 
 or, to run the examples and tests from a clone, with [uv](https://docs.astral.sh/uv/):
 
 ```sh
-git clone https://github.com/OWNER/ChemicalBubble.git
+git clone https://github.com/vasarm/ChemicalBubble.git
 cd ChemicalBubble
 uv sync
 uv run pytest
@@ -57,19 +57,11 @@ xi, v, T, mu = solver.profile(s)              # the profile through the whole bu
 
 | Term | Meaning |
 |---|---|
-| broken vacuum, `m` | the phase behind the wall, inside the bubble |
-| symmetric vacuum, `p` | the phase ahead of the wall, outside the bubble |
 | `v_w`, `T_n`, `mu_n` | wall velocity; temperature and chemical potential far ahead of the wall |
 | `dV`, `alpha` | vacuum energy difference between the phases; `alpha = dV / rho_p(T_n, mu_n)` |
-| number conservation | whether the particle number current is conserved across the wall and in the fluid; with it the fluid carries a chemical potential `mu` |
-| heat bath | radiation with `gstar` degrees of freedom coexisting with the fluid species in a phase |
-| Boltzmann EoS | an EoS with Maxwell-Jüttner statistics (`EoSMassless`, `EoSMassive`); the solvers have closed forms for these |
-| matching equations | conservation of energy flux (ME1), momentum flux (ME2) and, with number conservation, particle-number flux (ME3) across the wall |
-| profile | the fluid state `(v, T, mu)` as a function of `xi = r/t`: a deflagration (shock wave ahead of the wall), a detonation (rarefaction wave behind it) or a hybrid (both) |
 | `xi_sh` | position of the shock wave; `v_sh`, `T_sh`, `mu_sh` the fluid state at it |
 | `cs_m` | sound speed in the broken vacuum at the state behind the wall |
 | Jouguet velocity `v_J` | the smallest wall velocity of a detonation; there the fluid behind the wall moves at `cs_m` |
-| physical validity | whether a solution lies in the range of its type: deflagration `v_w < cs_m`, hybrid `cs_m < v_w < v_J`, detonation `v_w > v_J` |
 
 The velocities `v_m`, `v_p` of a `Solution` are in the wall frame.
 
