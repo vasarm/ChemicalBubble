@@ -12,7 +12,12 @@ jobs:
       matrix:
         python-version: ["3.12", "3.13"]
     steps:
-      - uses: actions/checkout@v4
+      # actions/checkout sets up a SHA-1 repository; this repo is SHA-256, so clone with plain git (it detects the format)
+      - name: Check out
+        run: |
+          git clone --no-checkout "https://github.com/${{ github.repository }}.git" .
+          git fetch --depth 1 origin "${{ github.sha }}"
+          git checkout --detach "${{ github.sha }}"
       - uses: astral-sh/setup-uv@v6
         with:
           python-version: ${{ matrix.python-version }}
