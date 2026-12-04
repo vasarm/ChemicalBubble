@@ -7,3 +7,4 @@ build/
 *.egg-info/
 examples/*.png
 .fuse_hidden*
+.ipynb_checkpoints/
