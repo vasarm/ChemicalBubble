@@ -24,7 +24,8 @@ def refine(system, solution, tol=TOL, far=FAR) -> Solution:
       "not_available"          heat bath with number conservation: `make_matching_equations` is not defined
       "not_converged"          least squares did not reach max |F| < tol (a near-miss, no exact root nearby)
       "unphysical"             the root is unphysical (no shock wave, or v_m not supersonic behind a detonation)
-      "no_improvement"         the root's Error (total) is not smaller than the minimiser's (it was already exact)
+      "no_improvement"         the solution was already exact (max |F| < tol, Error (total) = 0.5 |F|^2 < tol^2 / 2), or the
+                               root's Error (total) is not smaller than the minimiser's
       "failed"                 an exception
     """
     kind, nc = solution.kind, solution.number_conservation
@@ -33,6 +34,9 @@ def refine(system, solution, tol=TOL, far=FAR) -> Solution:
         F = make_matching_equations(system, kind, solution.dV, solution.v_w, solution.T_n, mu_n or 0.0, nc)
     except NotImplementedError:
         return replace(solution, refine_status="not_available")
+    if solution.error is not None and solution.error < 0.5 * tol**2:
+        # already exact: a second solve would only change the error by rounding, which differs between machines
+        return replace(solution, refine_status="no_improvement")
     v_start = solution.v_m if kind == "detonation" else solution.v_p
     start = np.array([v_start, solution.T_m])
 
