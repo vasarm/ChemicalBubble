@@ -34,7 +34,7 @@ for v_w in np.linspace(0.2, 0.98, 40):
     print(f"v_w = {v_w:.3f}  {s.kind:12s} T_m/T_n = {s.T_m / T_n:.4f}  mu_m/T_n = {s.mu_m / T_n:+.4f}  "
           f"error = {s.error:.0e}  {s.physical_validity}")
 
-ok = [s for s in rows if s.physical_validity == "physical"]
+ok = [s for s in rows if s.physical_validity == "physical" and s.error < 1e-7]   # converged and in range
 fig, ax = plt.subplots(figsize=(5, 3.5))
 for kind, marker in (("deflagration", "o"), ("hybrid", "s"), ("detonation", "^")):
     pts = [s for s in ok if s.kind == kind]

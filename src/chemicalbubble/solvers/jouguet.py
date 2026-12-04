@@ -42,8 +42,10 @@ def jouguet_velocity(system, dV, T_n, mu_n=0.0, number_conservation=True) -> flo
     for v_w, ratio, mu_m in itertools.product((0.6, 0.75, 0.9), T_M_RATIOS, mus):
         z0 = [v_w, ratio * T_n] + ([mu_m] if number_conservation else [])
         try:
-            sol = sc.optimize.root(residuals, z0, method="hybr", tol=1e-14)
-            if sol.success and np.max(np.abs(residuals(sol.x))) < ROOT_TOL and sol.x[1] > 0 and cs_p < sol.x[0] < 1:
+            with np.errstate(invalid="ignore"):   # trial points with cs2 < 0 or v >= 1 give nan, which the solver steps away from
+                sol = sc.optimize.root(residuals, z0, method="hybr", tol=1e-14)
+                ok = sol.success and np.max(np.abs(residuals(sol.x))) < ROOT_TOL and sol.x[1] > 0 and cs_p < sol.x[0] < 1
+            if ok:
                 roots.append(float(sol.x[0]))
         except Exception:
             continue
