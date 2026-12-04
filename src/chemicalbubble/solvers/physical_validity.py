@@ -70,7 +70,7 @@ def physical_validity(system, solution, jouguet=False) -> str:
         return "detonation_inward"
     if not jouguet:
         return "physical"
-    mu_n = solution.mu_n if solution.mu_n is not None and np.isfinite(solution.mu_n) else 0.0  # scan tables hold NaN
+    mu_n = solution.mu_n if solution.mu_n is not None and np.isfinite(solution.mu_n) else 0.0  # rows read with Solution.from_dict hold NaN
     v_J = _jouguet_velocity(system, solution.dV, solution.T_n, mu_n, solution.number_conservation)
     if not np.isfinite(v_J):
         return "jouguet_not_available"

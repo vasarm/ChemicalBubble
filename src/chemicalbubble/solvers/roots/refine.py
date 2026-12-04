@@ -28,7 +28,7 @@ def refine(system, solution, tol=TOL, far=FAR) -> Solution:
       "failed"                 an exception
     """
     kind, nc = solution.kind, solution.number_conservation
-    mu_n = solution.mu_n if solution.mu_n == solution.mu_n else None  # None or NaN (scan tables): no chemical potential
+    mu_n = solution.mu_n if solution.mu_n == solution.mu_n else None  # None or NaN (from a table): no chemical potential
     try:
         F = make_matching_equations(system, kind, solution.dV, solution.v_w, solution.T_n, mu_n or 0.0, nc)
     except NotImplementedError:

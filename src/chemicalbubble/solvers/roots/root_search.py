@@ -12,7 +12,7 @@ import scipy as sc
 from chemicalbubble.solvers.roots.make_matching_equations import make_matching_equations
 from chemicalbubble.solvers.roots.winding import InfeasibleBoundary, winding_number
 
-TOL = 1e-10          # |F| at a root; the scans call 0.5 |F|^2 < 1e-7 converged
+TOL = 1e-10          # |F| at a root; `solve` counts Error (total) = 0.5 |F|^2 < 1e-7 as converged
 PENALTY = 1e3
 T_LOW = 5e-3         # lowest T_m searched; w and rho underflow well below this for mass 1
 TILES, LEVELS, ROOT_LEVELS = (4, 4), 3, 3   # 4x4 tiling per level, mixed boxes zoomed to level 3, root boxes up to 3 times

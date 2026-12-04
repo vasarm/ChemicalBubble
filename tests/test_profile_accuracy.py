@@ -2,7 +2,7 @@
 
 For a conformal plasma, p = w/4 (EoSTemplate(1/3)), the flow v(xi) and the enthalpy w(xi) do not depend on whether the particle
 number is conserved: the number current only splits w into T and mu. So the two profiles must agree. With solve_ivp's default
-tolerances (rtol = 1e-3, before 2026-12-01) they differed by ~0.5% in the rarefaction.
+tolerances (rtol = 1e-3) they differed by ~0.5% in the rarefaction.
 """
 import numpy as np
 import pytest
@@ -35,7 +35,7 @@ def test_bag_profile_independent_of_number_conservation(kind, alpha, v_w):
 
 def test_rarefaction_end_without_overshoot():
     """With tight tolerances the rarefaction approaches (c_s, 0) monotonically: xi never turns around and v never goes negative.
-    The whole wave must be kept (the old rule cut at index 0, so the profile was empty or wrong)."""
+    The whole wave must be kept (cutting at index 0 leaves the profile empty or wrong)."""
     from chemicalbubble.solvers.fluid.profile import _rarefaction_end
     xi = np.linspace(0.55, 0.30, 100)
     v = np.linspace(0.29, 1e-9, 100)

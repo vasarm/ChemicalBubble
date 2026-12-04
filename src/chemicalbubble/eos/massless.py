@@ -19,9 +19,7 @@ class EoSMassless(EoS):
         else:
             return f"Name: {self.name}, Mu: {self.mu}, cs2: {self._cs2}"
 
-    ###############################################################################
-    # ------------------------------  Dark matter  ------------------------------ #
-    ###############################################################################
+    # --- fluid species (Maxwell-Juttner gas), suffix _b ---
     
     def _p_b(self, T, mu, mpmath=False):
         pi = mp.pi if mpmath else np.pi
@@ -66,9 +64,7 @@ class EoSMassless(EoS):
     def _wMu_b(self, T, mu, mpmath=False):
         return self._pMu_b(T, mu, mpmath) + self._rhoMu_b(T, mu, mpmath)
     
-    #############################################################################
-    # ------------------------------  Radiation  ------------------------------ #
-    #############################################################################
+    # --- heat bath (radiation), suffix _r ---
     def _p_r(self, T, mpmath=False):
         pi = mp.pi if mpmath else np.pi
         return self.gstar * pi**2 / 90 * T**4
@@ -89,9 +85,7 @@ class EoSMassless(EoS):
     def _wT_r(self, T, mpmath=False):
         return self._pT_r(T, mpmath) + self._rhoT_r(T, mpmath)
     
-    #########################################################################
-    # ------------------------------  Fluid  ------------------------------ #
-    #########################################################################
+    # --- the EoS: fluid species plus heat bath ---
     def p(self, T, mu=None, mpmath=False):
         if mu is None:
             mu = self.mu

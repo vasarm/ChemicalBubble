@@ -84,8 +84,8 @@ def integrate_to_shock(rhs, eos_p, y0, method, cs2=1 / 3):
     )
     if sol.t_events[0].size:
         return sol.y_events[0][0]
-    # A weak shock (v -> 0) only reaches xi = cs asymptotically, so the condition is never crossed;
-    # v1.0 took the last grid point as the shock front, which is what this does.
+    # A weak shock (v -> 0) only reaches xi = cs asymptotically, so the condition is never crossed:
+    # take the last grid point as the shock front.
     y_end = sol.y[:, -1]
     if abs(reached_shock(sol.t[-1], y_end, eos_p)) < WEAK_SHOCK_TOLERANCE:
         return y_end
